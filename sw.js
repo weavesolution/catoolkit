@@ -1,5 +1,5 @@
 /* CA Financial Toolkit — service worker (offline-first) */
-const VERSION = 'catk-v1.1.1';
+const VERSION = 'catk-v1.2.0';
 const ASSETS = [
   './', './index.html', './privacy.html', './styles.css', './calcs.js', './export.js', './app.js', './manifest.json',
   './images/icon-192.png', './images/icon-512.png', './images/maskable-512.png', './images/apple-touch-icon.png', './images/favicon-32.png'

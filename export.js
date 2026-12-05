@@ -61,7 +61,7 @@
         let xx = x;
         if (o.align === 'right') xx = x - tw(s, size, bold);
         else if (o.align === 'center') xx = x - tw(s, size, bold) / 2;
-        cur.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${hex(o.color || '#1b2433')} rg ${xx.toFixed(2)} ${(H - y).toFixed(2)} Td (${esc(s)}) Tj ET`);
+        cur.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${hex(o.color || '#1E2229')} rg ${xx.toFixed(2)} ${(H - y).toFixed(2)} Td (${esc(s)}) Tj ET`);
       },
       rect(x, y, w, h, fill) { cur.push(`${hex(fill)} rg ${x.toFixed(2)} ${(H - y - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); },
       line(x1, y1, x2, y2, color = '#c9cfd8', w = 0.5) { cur.push(`${hex(color)} RG ${w} w ${x1.toFixed(2)} ${(H - y1).toFixed(2)} m ${x2.toFixed(2)} ${(H - y2).toFixed(2)} l S`); },
@@ -95,7 +95,7 @@
     return api;
   }
 
-  const INK = '#13233a', ACC = '#0b6e63', MUTED = '#5b6676', ZEBRA = '#f3f5f8', HEAD = '#13233a';
+  const INK = '#1E2229', ACC = '#B4652F', MUTED = '#6B6E78', ZEBRA = '#f3f5f8', HEAD = '#1E2229';
   const NUMF = ['money', 'int', 'pct', 'pct4', 'x', 'ratio', 'days', 'yrs', 'n4', 'num'];
 
   function buildPDF(rep) {
@@ -155,7 +155,7 @@
         const cl = r.map((c, i) => (isNumCol[i] ? [ascii(c)] : wrap(c, size, bold, widths[i] - pad * 2)));
         const rh = Math.max(...cl.map(l => l.length)) * lh + 5;
         if (ensure(rh)) header();
-        if (bold) d.rect(M, y, CW, rh, '#e3ece9'); else if (ri % 2) d.rect(M, y, CW, rh, ZEBRA);
+        if (bold) d.rect(M, y, CW, rh, '#F7EDE5'); else if (ri % 2) d.rect(M, y, CW, rh, ZEBRA);
         let x = M;
         r.forEach((c, i) => {
           cl[i].forEach((ln, j) => d.text(isNumCol[i] ? x + widths[i] - pad : x + pad, y + 2.5 + size + j * lh, ln, { size, bold, align: isNumCol[i] ? 'right' : 'left' }));
@@ -168,7 +168,7 @@
     }
 
     if (rep.verdict) {
-      const col = { good: '#0b6e63', warn: '#a86200', bad: '#b3261e' }[rep.verdict.tone] || INK;
+      const col = { good: '#B4652F', warn: '#a86200', bad: '#b3261e' }[rep.verdict.tone] || INK;
       const lines = wrap(rep.verdict.text, 9.5, false, CW - 20);
       const h = lines.length * 12.5 + 12;
       ensure(h);

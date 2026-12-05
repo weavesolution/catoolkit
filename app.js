@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CATS, CALCS, fmt, fmtDate } = window.CAT;
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   // Running inside the Play Store app (Trusted Web Activity) or an installed PWA
   const IN_TWA = (() => { try { if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('catk.twa', '1'); return sessionStorage.getItem('catk.twa') === '1'; } catch (e) { return false; } })();
   const isInstalled = () => IN_TWA || matchMedia('(display-mode: standalone)').matches;
@@ -71,7 +71,7 @@
     const r = document.documentElement;
     if (settings.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', settings.theme);
     const dark = settings.theme === 'dark' || (settings.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    $('meta[name=theme-color]').setAttribute('content', dark ? '#0d1520' : '#13233a');
+    $('meta[name=theme-color]').setAttribute('content', dark ? '#16181D' : '#1E2229');
   }
 
   /* ---------- raw <-> values ---------- */
@@ -550,6 +550,7 @@
           <div class="disclaimer"><b>Disclaimer.</b> Results are computational aids based solely on the figures you enter. They are not financial, tax, legal or credit advice, and bank or regulatory norms shown are indicative only. Verify all outputs before relying on them. Not affiliated with ICAI, RBI or any bank.</div>
         </div>
         <p class="credit">All calculations run on this device; no data is collected or uploaded.<br>CA Financial Toolkit</p>
+        <div class="weave-credit"><a href="https://weavesolution.com/" target="_blank" rel="noopener" aria-label="Weave Solutions website"><img src="https://weavesolution.com/assets/logo.png" alt="Weave Solutions" onerror="this.parentNode.textContent='Weave Solutions'"></a><span>Made by Weave Solutions, Raipur</span></div>
       </section>`;
     const save = () => { store.set('catk.settings', settings); };
     $('#sFirm').oninput = e => { settings.firm = e.target.value; save(); };
